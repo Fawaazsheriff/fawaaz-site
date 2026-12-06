@@ -18,7 +18,7 @@ const AGENT_TASKS = [
 // Camera framing for each step: frame height in world units and where it looks (screen offsets from the sector grid).
 const HERO = { size: 30 };
 const MID = { size: 56 };
-const SECTORS = { size: 48 };
+const SECTORS = { size: 50 };
 
 const STATS = [
   { k: "5×", v: "India's space economy, to $44bn by 2033" },
@@ -34,6 +34,7 @@ export function StoryHero() {
   const labelsRef = useRef<HTMLDivElement>(null);
   const agentRef = useRef<HTMLDivElement>(null);
   const fadeRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
   const [task, setTask] = useState(0);
   const [ready, setReady] = useState(false);
 
@@ -54,7 +55,7 @@ export function StoryHero() {
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
             const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-            if (ric) ric(() => res(), { timeout: 700 });
+            if (ric) ric(() => res(), { timeout: 150 });
             else window.setTimeout(res, 50);
           })
         )
@@ -135,14 +136,88 @@ export function StoryHero() {
 
       // Element widths are cached and refreshed only when an element resizes (text or breakpoint change).
       const widths = new Map<Element, number>();
+      const heights = new Map<Element, number>();
       const sizeRo = new ResizeObserver((entries) =>
-        entries.forEach((e) => widths.set(e.target, e.borderBoxSize?.[0]?.inlineSize ?? (e.target as HTMLElement).offsetWidth))
+        entries.forEach((e) => {
+          widths.set(e.target, e.borderBoxSize?.[0]?.inlineSize ?? (e.target as HTMLElement).offsetWidth);
+          heights.set(e.target, e.borderBoxSize?.[0]?.blockSize ?? (e.target as HTMLElement).offsetHeight);
+        })
       );
       const sized = [...labelEls, ...(agentRef.current ? [agentRef.current] : [])];
       sized.forEach((el) => {
         widths.set(el, el.offsetWidth);
+        heights.set(el, el.offsetHeight);
         sizeRo.observe(el);
       });
+      // Desktop label layout: each label goes beside its sector, never over a building, another label or a card.
+      type R = { x: number; y: number; w: number; h: number };
+      const overlap = (a: R, b: R) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+      const corner3 = new THREE.Vector3();
+      const screenBox = (b: InstanceType<typeof THREE.Box3>): R => {
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (let i = 0; i < 8; i++) {
+          corner3.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera);
+          const sx = ((corner3.x + 1) / 2) * w;
+          const sy = ((1 - corner3.y) / 2) * h;
+          x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+        }
+        // the isometric footprint is a diamond: shrink its box so empty corners stay usable
+        const sx = (x1 - x0) * 0.1, sy = (y1 - y0) * 0.08;
+        return { x: x0 + sx, y: y0 + sy, w: x1 - x0 - 2 * sx, h: y1 - y0 - 2 * sy };
+      };
+      const choice = new Map<number, number>();
+      const layoutLabels = (minX: number) => {
+        const boxes = world.sites.map((s) => (s.box ? screenBox(s.box) : { x: 0, y: 0, w: 0, h: 0 }));
+        const blocked: R[] = [];
+        if (agentRef.current) blocked.push({ x: 40, y: Math.round(h * 0.06), w: widths.get(agentRef.current) || 250, h: heights.get(agentRef.current) || 150 });
+        if (statsRef.current) {
+          const r = statsRef.current.getBoundingClientRect();
+          const c = cv.getBoundingClientRect();
+          blocked.push({ x: r.left - c.left - 8, y: r.top - c.top - 8, w: r.width + 16, h: r.height + 16 });
+        }
+        const placed: R[] = [];
+        return world.sites.map((s, n) => {
+          const el = labelEls[n];
+          const lw = widths.get(el) || 220;
+          const lh = heights.get(el) || 60;
+          const b = boxes[n];
+          const cy = b.y + b.h * 0.35 - lh / 2;
+          const gap = 12;
+          const cands: R[] = [
+            { x: b.x - gap - lw, y: cy, w: lw, h: lh },
+            { x: b.x + b.w + gap, y: cy, w: lw, h: lh },
+            { x: b.x + b.w / 2 - lw / 2, y: b.y - gap - lh, w: lw, h: lh },
+            { x: b.x - gap - lw, y: b.y, w: lw, h: lh },
+            { x: b.x + b.w + gap, y: b.y, w: lw, h: lh },
+            { x: b.x - gap - lw, y: b.y + b.h - lh, w: lw, h: lh },
+            { x: b.x + b.w + gap, y: b.y + b.h - lh, w: lw, h: lh },
+            { x: b.x + b.w / 2 - lw / 2, y: b.y + b.h + gap, w: lw, h: lh },
+          ];
+          if (s.side === "r") [cands[0], cands[1]] = [cands[1], cands[0]];
+          const score = (r: R) => {
+            let v = 0;
+            if (r.x < minX) v += (minX - r.x) * lh * 40;
+            if (r.x + r.w > w - 6) v += (r.x + r.w - w + 6) * lh * 40;
+            if (r.y < 6) v += (6 - r.y) * lw * 4;
+            if (r.y + r.h > h - 6) v += (r.y + r.h - h + 6) * lw * 4;
+            boxes.forEach((o) => (v += overlap(r, o) * 2));
+            blocked.forEach((o) => (v += overlap(r, o) * 6));
+            placed.forEach((o) => (v += overlap(r, o) * 6));
+            return v;
+          };
+          const prev = choice.get(n);
+          let best = prev !== undefined ? prev : 0;
+          let bestV = score(cands[best]) - 1; // small preference for the current spot, so labels don't jump
+          cands.forEach((c, i) => {
+            const sc = score(c);
+            if (sc < bestV) { bestV = sc; best = i; }
+          });
+          choice.set(n, best);
+          const r = cands[best];
+          placed.push(r);
+          return r;
+        });
+      };
       // Style writes only when the value changes.
       const last = new Map<HTMLElement, { t: string; o: string }>();
       const put = (el: HTMLElement, t: string | null, o: string) => {
@@ -280,7 +355,9 @@ export function StoryHero() {
         const B = fr[i + 1];
         size = A.size + (B.size - A.size) * k;
         look.set(A.x + (B.x - A.x) * k, 0, A.z + (B.z - A.z) * k);
-        const shift = mobile ? 0 : size * aspect * (sNow < 1 ? 0.12 : 0.12 + 0.035 * k);
+        // final frame: centre the sectors in the space right of the left-hand cards
+        const endShift = Math.min(0.16, Math.max(0.08, (360 + w) / 2 / w - 0.5));
+        const shift = mobile ? 0 : size * aspect * (sNow < 1 ? 0.12 : 0.12 + (endShift - 0.12) * k);
         camera.left = (-size * aspect) / 2 - shift;
         camera.right = (size * aspect) / 2 - shift;
         camera.top = size / 2;
@@ -318,6 +395,7 @@ export function StoryHero() {
         }
 
         // labels and the agent card
+        const laid = !tallLayout && sNow > 1.3 ? layoutLabels(mobile ? 6 : 360) : null;
         world.sites.forEach((s, n) => {
           const lit = Math.min(1, Math.max(0, (sNow - s.appearAt - 0.05) / 0.25));
           const el = labelEls[n];
@@ -330,11 +408,13 @@ export function StoryHero() {
             const cx = ((v.x + 1) / 2) * w;
             px = s.side === "l" ? cx - off - lw : cx + off;
             v.y += 0.04;
+          } else if (laid) {
+            put(el, `translate(${laid[n].x.toFixed(1)}px, ${laid[n].y.toFixed(1)}px)`, lit.toFixed(3));
+            return;
           } else {
             v.copy(s.anchor).project(camera);
             px = ((v.x + 1) / 2) * w - (s.side === "l" ? lw : 0);
           }
-          // desktop: keep labels clear of the left column (agent card and numbers card)
           px = Math.max(mobile ? 6 : 360, Math.min(px, w - lw - 6));
           put(el, `translate(${px.toFixed(1)}px, ${(((1 - v.y) / 2) * h).toFixed(1)}px) translate(0, -50%)`, lit.toFixed(3));
         });
@@ -396,6 +476,12 @@ export function StoryHero() {
   return (
     <section ref={wrap} aria-label="The world is being rebuilt" className="relative h-[380svh] w-full md:h-[320svh]">
       <div className="sticky top-[72px] h-[calc(100svh-72px)] w-full overflow-hidden bg-[#f5f6f7]">
+        {/* A still of the opening frame shows instantly; the live 3D city fades in over it once loaded */}
+        <picture aria-hidden="true">
+          <source media="(max-width: 699px)" srcSet="/story-hero-m.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/story-hero-d.webp" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_50%] md:object-[62%_50%]" />
+        </picture>
         <canvas ref={canvas} aria-hidden="true" className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`} />
         <div ref={labelsRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[12%] bg-gradient-to-b from-white/70 to-transparent" />
@@ -477,7 +563,7 @@ export function StoryHero() {
 
         {/* Step 3: all six sectors at once, and what the decade holds */}
         <div className="flex h-[100svh] items-end px-4 pb-[4vh] md:px-12 md:pb-[2.5vh] lg:px-10">
-          <div className="pointer-events-auto w-full max-w-[400px] rounded-[2px] bg-white/[0.96] px-6 py-5 text-[#1C1D20] shadow-[0_2px_14px_rgba(0,0,0,0.1)] md:max-w-[300px]">
+          <div ref={statsRef} className="pointer-events-auto w-full max-w-[400px] rounded-[2px] bg-white/[0.96] px-6 py-5 text-[#1C1D20] shadow-[0_2px_14px_rgba(0,0,0,0.1)] md:max-w-[300px]">
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#3847FF]">The next decade, in numbers</p>
             <ul className="mt-3 space-y-3">
               {STATS.map((st) => (

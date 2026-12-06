@@ -238,6 +238,8 @@ export type Site = {
   accents: THREE.MeshBasicMaterial[];
   half: [number, number];
   update?: (t: number, lit: number) => void;
+  /** World-space bounds of the sector's buildings, used to keep labels off them. */
+  box?: THREE.Box3;
 };
 type SiteDef = Omit<Site, "group" | "anchor"> & { g: THREE.Group; local: [number, number, number] };
 
@@ -821,7 +823,12 @@ export function buildWorld(tall = false): World {
     d.g.scale.setScalar(SITE_SCALE);
     d.g.traverse((o) => o.layers.enable(1));
     const { g, local, ...rest } = d;
-    return { ...rest, tall, group: g, anchor: new THREE.Vector3(...local).multiplyScalar(SITE_SCALE).add(g.position) };
+    const top = ({ space: 10, ai: 4.6, chips: 2.6, defence: 2.6, aero: 2.8, propulsion: 3.4 } as Record<string, number>)[d.key] ?? 3;
+    const [hx, hz] = d.half;
+    const box = new THREE.Box3(new THREE.Vector3(-hx, 0, -hz), new THREE.Vector3(hx, top, hz));
+    box.min.multiplyScalar(SITE_SCALE).add(g.position);
+    box.max.multiplyScalar(SITE_SCALE).add(g.position);
+    return { ...rest, tall, box, group: g, anchor: new THREE.Vector3(...local).multiplyScalar(SITE_SCALE).add(g.position) };
   });
   const occupied = sites.map((s) => {
     const p = s.group.position;
