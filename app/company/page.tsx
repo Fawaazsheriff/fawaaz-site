@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { connectDB } from "@/lib/mongodb";
 import Company from "@/lib/models/Company";
 import { CompaniesExplorer } from "@/components/sections/CompaniesExplorer";
+import { CompaniesTagline } from "@/components/sections/CompaniesTagline";
 import type { CompanyRow } from "@/components/sections/CompanyProfile";
 
 async function getCompanies(): Promise<CompanyRow[]> {
@@ -24,12 +25,7 @@ export default async function CompanyPage({ searchParams }: { searchParams: Prom
       <Navbar />
 
       <main className="w-full flex-1 pb-24 md:pb-32">
-        {/* Title */}
-        <section className="flex w-full justify-center px-4 pb-[72px] pt-[88px] md:pb-[110px] md:pt-[130px]">
-          <h1 className="hero-rise text-center text-[52px] font-normal uppercase leading-none tracking-[0.06em] text-[#1C1D20] sm:text-[80px] lg:text-[120px]">
-            Our companies
-          </h1>
-        </section>
+        <CompaniesTagline />
 
         {companies.length ? (
           <CompaniesExplorer companies={companies} initialView={params.view === "all" ? "all" : "spotlights"} />

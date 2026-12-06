@@ -44,7 +44,7 @@ function Spotlight({ c }: { c: CompanyRow }) {
       <span aria-hidden="true" className="absolute inset-y-2 left-0 w-px bg-[#dfe3e7] md:inset-y-4" />
       <span aria-hidden="true" className="absolute inset-y-2 right-0 w-px bg-[#dfe3e7] md:inset-y-4" />
 
-      <Link href={`/company/${c.slug}`} className="group relative block aspect-square overflow-hidden bg-[#1C1D20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3847FF]">
+      <Link href={`/company/${c.slug}`} className="group relative block aspect-[4/3] overflow-hidden bg-[#1C1D20] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3847FF]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={c.imageUrl}
@@ -53,9 +53,9 @@ function Spotlight({ c }: { c: CompanyRow }) {
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
         />
         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0d1220]/85 via-[#0d1220]/25 to-transparent" />
-        <span className="absolute inset-x-5 bottom-6 text-white md:inset-x-6 md:bottom-10">
-          <span className="block text-[44px] leading-[1.05] tracking-[-0.02em] sm:text-[60px] lg:text-[80px] lg:leading-[1.1]">{c.title}</span>
-          <span className="mt-3 block max-w-[560px] text-[18px] leading-[1.25] text-white/95 md:text-[24px] lg:text-[28px] lg:leading-[1.2]">{c.excerpt}</span>
+        <span className="absolute inset-x-5 bottom-5 text-white md:inset-x-7 md:bottom-8">
+          <span className="block text-[34px] leading-[1.05] tracking-[-0.02em] sm:text-[44px] lg:text-[56px] lg:leading-[1.05]">{c.title}</span>
+          <span className="mt-2.5 block max-w-[520px] text-[15px] leading-[1.35] text-white/90 md:text-[17px] lg:text-[19px]">{c.excerpt}</span>
         </span>
       </Link>
     </li>
@@ -189,11 +189,11 @@ export function CompaniesExplorer({ companies, initialView }: { companies: Compa
                   <button
                     onClick={() => setOpen(isOpen ? null : c._id)}
                     aria-expanded={isOpen}
-                    className={`${cols} group min-h-[90px] w-full px-3 py-5 text-left transition-colors duration-200 ${
+                    className={`${cols} group min-h-[72px] w-full px-3 py-4 text-left transition-colors duration-200 ${
                       isOpen ? "bg-white text-[#1C1D20]" : "text-[#1C1D20] hover:bg-[#1C1D20] hover:text-white"
                     }`}
                   >
-                    <span className="pr-6 text-[22px] uppercase leading-[1.1] tracking-[0.06em] md:text-[30px]">{c.title}</span>
+                    <span className="pr-6 text-[19px] uppercase leading-[1.1] tracking-[0.06em] md:text-[24px]">{c.title}</span>
                     <span className={`hidden pr-8 text-[13px] leading-[1.45] md:block ${isOpen ? "invisible" : ""}`}>{c.excerpt}</span>
                     <span className={`hidden text-[13px] md:block ${isOpen ? "invisible" : ""}`}>{sentenceCase(c.tag)}</span>
                     <span className="hidden text-[13px] md:block">{c.partneringSince || "—"}</span>

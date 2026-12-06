@@ -26,16 +26,16 @@ export function CompanyProfile({ c, inRow = false }: { c: CompanyRow; inRow?: bo
   const value = "mt-3 text-[15px] md:text-[16px] leading-[1.4] text-[#1C1D20]";
 
   return (
-    <div className={inRow ? "px-4 pb-14 pt-12 md:px-[64px] md:pb-20 md:pt-16" : ""}>
+    <div className={inRow ? "px-4 pb-12 pt-8 md:px-[64px] md:pb-16 md:pt-10" : ""}>
       {/* Wordmark */}
       <p className="text-[20px] font-medium uppercase tracking-[0.12em] text-[#1C1D20]">{c.title}</p>
 
-      <div className="mt-8 grid gap-12 md:mt-10 md:grid-cols-[minmax(0,620px)_1fr] md:gap-[72px] lg:gap-[100px]">
+      <div className="mt-6 grid gap-10 md:mt-8 md:grid-cols-[minmax(0,620px)_1fr] md:gap-[72px] lg:gap-[100px]">
         {/* Left: the story */}
         <div>
-          <p className="text-[26px] leading-[1.22] tracking-[-0.01em] text-[#1C1D20] md:text-[40px] md:leading-[1.2]">{about}</p>
+          <p className="text-[22px] leading-[1.3] tracking-[-0.01em] text-[#1C1D20] md:text-[30px] md:leading-[1.28]">{about}</p>
 
-          <span aria-hidden="true" className="mt-10 block h-px w-[54px] bg-[#c9ccd1]" />
+          <span aria-hidden="true" className="mt-8 block h-px w-[54px] bg-[#c9ccd1]" />
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
             {c.websiteUrl ? (
               <a
