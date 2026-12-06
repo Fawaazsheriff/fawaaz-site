@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { Inter_Tight, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { TopBanner } from "@/components/layout/TopBanner";
 import "./globals.css";
 
 // Pentagram-style typography: one neutral grotesk, regular weight, slightly tight.
-const inter = Inter_Tight({
+// Inter Tight is served from the site itself so builds never depend on fetching Google Fonts.
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  display: "swap",
+  src: [
+    { path: "./fonts/inter-tight-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/inter-tight-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -29,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${plexMono.variable} antialiased`}
+        className={`${inter.variable} antialiased`}
       >
         <TopBanner />
         {children}
