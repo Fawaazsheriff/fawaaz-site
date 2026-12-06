@@ -18,7 +18,7 @@ const AGENT_TASKS = [
 // Camera framing for each step: frame height in world units and where it looks (screen offsets from the sector grid).
 const HERO = { size: 30 };
 const MID = { size: 56 };
-const SECTORS = { size: 42 };
+const SECTORS = { size: 48 };
 
 const STATS = [
   { k: "5×", v: "India's space economy, to $44bn by 2033" },
@@ -280,7 +280,7 @@ export function StoryHero() {
         const B = fr[i + 1];
         size = A.size + (B.size - A.size) * k;
         look.set(A.x + (B.x - A.x) * k, 0, A.z + (B.z - A.z) * k);
-        const shift = mobile ? 0 : size * aspect * (sNow < 1 ? 0.12 : 0.12 - 0.02 * k);
+        const shift = mobile ? 0 : size * aspect * (sNow < 1 ? 0.12 : 0.12 + 0.035 * k);
         camera.left = (-size * aspect) / 2 - shift;
         camera.right = (size * aspect) / 2 - shift;
         camera.top = size / 2;
@@ -334,7 +334,8 @@ export function StoryHero() {
             v.copy(s.anchor).project(camera);
             px = ((v.x + 1) / 2) * w - (s.side === "l" ? lw : 0);
           }
-          px = Math.max(6, Math.min(px, w - lw - 6));
+          // desktop: keep labels clear of the left column (agent card and numbers card)
+          px = Math.max(mobile ? 6 : 360, Math.min(px, w - lw - 6));
           put(el, `translate(${px.toFixed(1)}px, ${(((1 - v.y) / 2) * h).toFixed(1)}px) translate(0, -50%)`, lit.toFixed(3));
         });
         if (agentRef.current) {
@@ -346,7 +347,7 @@ export function StoryHero() {
             const cw = widths.get(agentRef.current) || 240;
             put(
               agentRef.current,
-              mobile ? `translate(${w / 2}px, 12px) translate(-50%, 0)` : `translate(${Math.max(24, ax - cw).toFixed(1)}px, ${ay.toFixed(1)}px) translate(0, -50%)`,
+              mobile ? `translate(${w / 2}px, 12px) translate(-50%, 0)` : `translate(40px, ${Math.round(h * 0.06)}px)`,
               on.toFixed(3)
             );
           }

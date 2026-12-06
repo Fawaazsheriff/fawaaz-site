@@ -1015,7 +1015,7 @@ export function buildWorld(tall = false): World {
     block(gb, 0, 0, 2.8, 2.8, h, rng(40 + i), P.glass);
     gb.finish();
     // scaffold at the top edge
-    const scaf = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.0, 0.9, 3.0)), new THREE.LineBasicMaterial({ color: BLUE }));
+    const scaf = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.0, 0.9, 3.0)), new THREE.LineBasicMaterial({ color: 0x9aa1ab }));
     scene.add(grp, scaf);
     const crane = new THREE.Group();
     crane.position.set(c.x + 2.4, 0, c.z - 2.2);
@@ -1031,7 +1031,7 @@ export function buildWorld(tall = false): World {
     jb.box(1.2, 0.6, 0.9, -1.8, -0.1, 0, P.mid);
     jb.line([5.6, 0, 0], [5.6, -3.5, 0]);
     jb.finish();
-    const hook = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.5), new THREE.MeshBasicMaterial({ color: BLUE }));
+    const hook = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.5), new THREE.MeshBasicMaterial({ color: 0x8d95a1 }));
     hook.position.set(5.6, -3.8, 0);
     jib.add(hook);
     crane.add(jib);
@@ -1044,7 +1044,7 @@ export function buildWorld(tall = false): World {
   const arcMat = new THREE.LineBasicMaterial({ color: BLUE, transparent: true, opacity: 0.55 });
   const arcs: { curve: THREE.QuadraticBezierCurve3; sprites: THREE.Sprite[]; speed: number }[] = [];
   const spriteMat = new THREE.SpriteMaterial({ map: haloTex, color: 0xffffff, transparent: true, depthWrite: false });
-  for (let i = 0; i < Math.min(12, tallest.length - 1); i++) {
+  for (let i = 0; i < Math.min(0, tallest.length - 1); i++) {
     const a = tallest[i];
     const b = tallest[(i * 5 + 3) % tallest.length];
     if (a === b) continue;
@@ -1062,7 +1062,7 @@ export function buildWorld(tall = false): World {
   }
 
   // delivery drones over downtown
-  const flyers = Array.from({ length: 7 }, (_, i) => {
+  const flyers = Array.from({ length: 0 }, (_, i) => {
     const d = new THREE.Group();
     const db = new Builder(d);
     db.cast = false;
@@ -1097,7 +1097,7 @@ export function buildWorld(tall = false): World {
       }
     })
   );
-  const townFade = (s: number) => (s <= 1 ? 0.82 * smooth(s / 0.85) : 0.82 - 0.5 * smooth((s - 1.15) / 0.6));
+  const townFade = (s: number) => (s <= 1 ? 0.82 * smooth(s / 0.85) : 0.82 - 0.38 * smooth((s - 1.15) / 0.6));
 
   let lastDusk = -1;
   const tick = (t: number, s: number) => {
@@ -1158,12 +1158,12 @@ export function buildWorld(tall = false): World {
       if (site.group.visible) site.update?.(t, lit);
     });
 
-    const dusk = smooth((s - 1.3) / 0.6) * 0.8;
+    const dusk = smooth((s - 1.3) / 0.6) * 0.5;
     (scene.background as THREE.Color).copy(bgDay).lerp(bgDusk, dusk);
     (scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);
     groundMat.color.copy(groundDay).lerp(groundDusk, dusk);
     // a few windows always lit downtown, the rest come on at dusk
-    const glow = Math.max(0.42, dusk);
+    const glow = Math.max(0.12, dusk);
     cellMat.opacity = 0.95;
     if (Math.abs(glow - lastDusk) > 0.004) {
       lastDusk = glow;
