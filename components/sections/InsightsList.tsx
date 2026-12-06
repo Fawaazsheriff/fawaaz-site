@@ -112,8 +112,10 @@ export async function InsightsList() {
                       <div className="md:col-span-4 lg:col-span-3 relative overflow-hidden aspect-[5/3] bg-[#eceeef]">
                         {item.imageUrl ? (
                           <img
-                            src={item.imageUrl}
+                            src={item.imageUrl.replace(/([?&])w=\d+/, "$1w=640")}
                             alt=""
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         ) : (

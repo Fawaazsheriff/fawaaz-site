@@ -25,7 +25,7 @@ function Mark({ logo }: { logo: Logo }) {
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={logo.src} alt={logo.name} style={{ height: logo.h }} className="w-auto max-w-none [filter:brightness(0)]" loading="eager" draggable={false} />
+    <img src={logo.src} alt={logo.name} style={{ height: logo.h }} className="w-auto max-w-none [filter:brightness(0)]" loading="lazy" decoding="async" draggable={false} />
   );
 }
 
