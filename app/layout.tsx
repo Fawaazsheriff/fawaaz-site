@@ -15,8 +15,16 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fawaazsheriff.netlify.app"),
   title: "Fawaaz Sheriff",
-  description: "Research and conversations on the businesses and industries defining the next decade.",
+  description: "Fawaaz Sheriff on the businesses and industries defining India's next decade: AI, semiconductors, space, defence and aerospace.",
+  openGraph: {
+    title: "Fawaaz Sheriff",
+    description: "Investing in the businesses and industries defining the next decade.",
+    url: "https://fawaazsheriff.netlify.app",
+    siteName: "Fawaaz Sheriff",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
