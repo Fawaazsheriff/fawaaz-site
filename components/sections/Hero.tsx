@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { STORIES, Logo } from "./CompanyStories";
 
 /**
@@ -13,7 +12,6 @@ import { STORIES, Logo } from "./CompanyStories";
 const DWELL = 7000;
 
 export function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const [i, setI] = useState(0);
@@ -21,9 +19,6 @@ export function Hero() {
   const [paused, setPaused] = useState(false);
   const s = STORIES[i];
 
-  // The content sheet below slides up over this pinned cover.
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end start"] });
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
 
   const go = (n: number) => {
     setFade(true);
@@ -95,8 +90,8 @@ export function Hero() {
   }, [paused]);
 
   return (
-    <section ref={containerRef} id="companies" className="relative w-full h-[150vh]">
-      <div className="sticky top-[72px] h-[calc(100svh-72px)] min-h-[600px] w-full overflow-hidden bg-[#0d1220]">
+    <section id="companies" className="relative w-full scroll-mt-[72px]">
+      <div className="relative h-[calc(100svh-72px)] min-h-[600px] w-full overflow-hidden bg-[#0d1220]">
         {/* Full-bleed company shot */}
         <video
           ref={videoRef}
@@ -112,29 +107,9 @@ export function Hero() {
           tabIndex={-1}
         />
 
-        {/* White wash so the headline always reads: top on phones, left on desktop */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[46%] bg-gradient-to-b from-white via-white/85 to-transparent md:inset-y-0 md:right-auto md:h-full md:w-[46%] md:bg-gradient-to-r md:from-white md:via-white/75" />
-
-        <motion.div className="pointer-events-none relative z-10 h-full w-full px-6 md:px-12 lg:px-10 pt-[6vh] md:pt-[9vh]" style={{ y: textY }}>
-          <div className="pointer-events-auto max-w-[600px]">
-            <h1 className="hero-rise text-[36px] sm:text-[46px] md:text-[56px] lg:text-[64px] font-normal leading-[1.02] tracking-[-0.02em] text-[#1C1D20]">
-              Investing in the businesses and industries defining the next decade.
-            </h1>
-            <p className="hero-rise mt-6 max-w-[460px] text-[16px] md:text-[18px] leading-[1.6] text-[#33363c]" style={{ animationDelay: "0.1s" }}>
-              Deep dives into the companies of the future, focusing on what matters most.
-            </p>
-            <a
-              href="#insights"
-              className="hero-rise group mt-8 inline-flex items-center gap-10 border-b border-[#1C1D20]/40 pb-2 text-[14px] font-normal text-[#1C1D20] transition-colors hover:border-[#3847FF] hover:text-[#3847FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3847FF]"
-              style={{ animationDelay: "0.25s" }}
-            >
-              Read the latest insights
-              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                <path d="M1 10L10 1M10 1H3M10 1V8" stroke="currentColor" strokeWidth="1.2" />
-              </svg>
-            </a>
-          </div>
-        </motion.div>
+        {/* Section label over the footage */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+        <p className="absolute left-6 top-6 z-20 text-[12px] uppercase tracking-[0.12em] text-white/90 md:left-12 md:top-8 lg:left-10">Companies I&apos;m rooting for</p>
 
         {/* Story card for the company on screen */}
         <div className="absolute inset-x-4 bottom-[84px] z-20 md:inset-x-auto md:right-10 md:bottom-[108px] md:w-[400px] lg:right-12">

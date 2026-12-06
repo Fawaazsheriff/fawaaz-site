@@ -16,7 +16,7 @@ export function WhoIAm() {
         </p>
 
         <h2 className="mt-6 text-[28px] sm:text-[36px] md:text-[44px] font-normal leading-[1.15] tracking-[-0.02em] text-[#1C1D20]">
-          I invest in technology and fintech companies building India&apos;s next decade.{" "}
+          I invest in technology companies building India&apos;s next decade.{" "}
           <span className="text-[#a2a5ab]">
             Alongside, I write deep dives on the businesses and industries shaping it.
           </span>

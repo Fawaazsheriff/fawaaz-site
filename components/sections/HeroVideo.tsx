@@ -19,7 +19,6 @@ const SEGMENTS: Segment[] = [
   { sector: "Defence", company: "ideaForge", from: 6.75 },
   { sector: "Semiconductors", company: "Mindgrove", from: 10.25 },
   { sector: "Software", company: "Rocketlane", from: 13.75 },
-  { sector: "Financial services", company: "Navi", from: 17.25 },
   { sector: "Propulsion", company: "Bellatrix Aerospace", from: 19.85 },
   { sector: "Aerospace", company: "JEH Aerospace", from: 23.35 },
 ];

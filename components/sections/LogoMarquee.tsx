@@ -10,7 +10,6 @@ const LOGOS: Logo[] = [
   { name: "ideaForge", h: 26 },
   { name: "Agrani Labs", src: "/logo-agrani.png", h: 30 },
   { name: "Rocketlane", src: "/logo-rocketlane.svg", h: 24 },
-  { name: "Navi", src: "/logo-navi.svg", h: 30 },
   { name: "Bellatrix Aerospace", src: "/logo-bellatrix.png", h: 46 },
   { name: "JEH Aerospace", src: "/logo-jeh.png", h: 44 },
 ];

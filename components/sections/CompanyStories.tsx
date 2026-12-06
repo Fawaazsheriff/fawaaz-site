@@ -82,19 +82,6 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    name: "Navi",
-    logo: "/logo-navi.svg",
-    logoH: 26,
-    url: "https://navi.com",
-    headline: "Navi is one of India's fastest-growing UPI apps.",
-    clip: [17.5, 19.6],
-    stats: [
-      { value: "1.08 bn", label: "UPI payments in August 2026" },
-      { value: "4.4%", label: "share of UPI volume" },
-      { value: "₹52,513 Cr", label: "moved in that month" },
-    ],
-  },
-  {
     name: "Bellatrix Aerospace",
     logo: "/logo-bellatrix.png",
     logoH: 36,
