@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/mongodb";
 import Insight from "@/lib/models/Insight";
 import SiteSettings from "@/lib/models/SiteSettings";
 import { sentenceCase } from "@/lib/format";
+import { STATIC_POSTS } from "@/lib/posts";
 
 const MAX_ITEMS = 6;
 
@@ -67,7 +68,9 @@ async function getInsights(): Promise<InsightItem[]> {
 }
 
 export async function InsightsList() {
-  const items = await getInsights();
+  const fromDb = await getInsights();
+  const fixed = STATIC_POSTS as unknown as InsightItem[];
+  const items = [...fixed, ...fromDb.filter((d) => !fixed.some((f) => f.slug === d.slug))].slice(0, MAX_ITEMS);
 
   return (
     <section id="insights" className="relative w-full bg-white scroll-mt-24">

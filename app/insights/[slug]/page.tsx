@@ -6,13 +6,35 @@ import { Footer } from "@/components/layout/Footer";
 import { connectDB } from "@/lib/mongodb";
 import Insight from "@/lib/models/Insight";
 import { sentenceCase } from "@/lib/format";
+import type { Metadata } from "next";
+import { staticPost } from "@/lib/posts";
+import { SpyneArticle } from "@/components/insights/spyne/SpyneArticle";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const { slug } = await params;
+    const p = staticPost(slug);
+    if (!p) return {};
+    return {
+        title: `${p.title} | Fawaaz Sheriff`,
+        description: p.excerpt,
+        openGraph: { title: p.title, description: p.excerpt, type: "article", images: [{ url: p.imageUrl, width: 1600, height: 900 }] },
+        twitter: { card: "summary_large_image", title: p.title, description: p.excerpt, images: [p.imageUrl] },
+    };
+}
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
-    
-    await connectDB();
-    const insightData = await Insight.findOne({ slug }).lean();
-    
+
+    if (slug === "spyne-integration-toll") return <SpyneArticle />;
+
+    let insightData: unknown = null;
+    try {
+        await connectDB();
+        insightData = await Insight.findOne({ slug }).lean();
+    } catch {
+        insightData = null;
+    }
+
     if (!insightData) notFound();
     
     const article = JSON.parse(JSON.stringify(insightData));

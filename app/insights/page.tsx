@@ -3,6 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { connectDB } from "@/lib/mongodb";
 import Insight from "@/lib/models/Insight";
+import { STATIC_POSTS } from "@/lib/posts";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -15,17 +16,22 @@ export default async function InsightsPage({
     const parsedPage = Number(params.page || "1");
     const currentPage = Number.isNaN(parsedPage) || parsedPage < 1 ? 1 : parsedPage;
 
-    await connectDB();
-    const totalItems = await Insight.countDocuments();
+    // Code-written posts come first; the admin-panel posts follow when the database is reachable.
+    let dbItems: any[] = [];
+    try {
+        await connectDB();
+        dbItems = JSON.parse(JSON.stringify(await Insight.find().sort({ createdAt: -1 }).lean()));
+    } catch {
+        dbItems = [];
+    }
+    const all = [
+        ...STATIC_POSTS.map((p) => ({ ...p, _id: p.slug })),
+        ...dbItems.filter((d) => !STATIC_POSTS.some((p) => p.slug === d.slug)),
+    ];
+    const totalItems = all.length;
     const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
     const safePage = Math.min(currentPage, totalPages);
-
-    const insightsData = await Insight.find()
-        .sort({ createdAt: -1 })
-        .skip((safePage - 1) * ITEMS_PER_PAGE)
-        .limit(ITEMS_PER_PAGE)
-        .lean();
-    const insights = JSON.parse(JSON.stringify(insightsData));
+    const insights = all.slice((safePage - 1) * ITEMS_PER_PAGE, safePage * ITEMS_PER_PAGE);
 
     return (
         <div className="min-h-screen flex flex-col w-full bg-[#f9f9f9] relative">
