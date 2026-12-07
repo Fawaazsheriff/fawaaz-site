@@ -437,7 +437,7 @@ export function StoryHero() {
             if (lr.height && lr.top - c.top < h) bottom = Math.max(bottom, lr.bottom - c.top);
           });
           const need = bottom === -Infinity ? -1 : ((bottom - top) * size) / Math.max(1, h);
-          phoneLift = Math.min(30, Math.max(0, phoneLift + need * 0.25));
+          phoneLift = Math.min(30, Math.max(0, phoneLift + need * Math.min(0.5, dts * 8)));
         } else if (tallLayout) phoneLift = Math.max(0, phoneLift * 0.9);
         if (agentRef.current) {
           const on = tallLayout ? 0 : Math.min(1, Math.max(0, (sNow - 1.6) / 0.25));
