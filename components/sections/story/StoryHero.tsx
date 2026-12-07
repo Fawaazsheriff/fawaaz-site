@@ -261,6 +261,8 @@ export function StoryHero() {
       ro.observe(cv);
 
       let sNow = 0;
+      // phones: extra pan that keeps the last sectors above the closing numbers card
+      let phoneLift = 0;
       const clock = new THREE.Clock();
       const v = new THREE.Vector3();
       const corner = new THREE.Vector3();
@@ -342,11 +344,12 @@ export function StoryHero() {
         const drift = reduced ? 0 : Math.sin(t * 0.12) * 1.2;
         const f0 = { size: HERO.size * (mobile ? 1.6 : 1), x: 40 + drift, z: -23 - drift };
         const f1 = tallLayout ? { size: MID.size * 1.25, x: 0, z: 0 } : { size: MID.size, x: 14, z: -12 };
-        const secSize = tallLayout ? 28.5 / aspect : SECTORS.size;
+        // shorter laptop screens zoom out a touch so the bottom labels stay on screen
+        const secSize = tallLayout ? 28.5 / aspect : SECTORS.size * (1 + Math.min(0.08, Math.max(0, (880 - h) / 1000)));
         // look a little above the grid centre so the rocket fits; on phones leave the top for the agent card
         const up = tallLayout ? secSize * 0.08 : 4.2;
         const pan = Math.min(1, Math.max(0, (sNow - 2) / 0.6));
-        const sy = tallLayout ? -3 + 18 * ease(pan) : -up;
+        const sy = tallLayout ? -3 + 18 * ease(pan) + phoneLift : -up;
         const f2 = { size: secSize, x: Math.SQRT2 * sy, z: Math.SQRT2 * sy };
         const fr = [f0, f1, f2];
         const i = Math.min(1, Math.floor(sNow));
@@ -418,6 +421,24 @@ export function StoryHero() {
           px = Math.max(mobile ? 6 : 360, Math.min(px, w - lw - 6));
           put(el, `translate(${px.toFixed(1)}px, ${(((1 - v.y) / 2) * h).toFixed(1)}px) translate(0, -50%)`, lit.toFixed(3));
         });
+        // phones: as the numbers card slides up, push the sectors up with it so nothing sits underneath
+        if (tallLayout && statsRef.current && sNow > 2) {
+          const r = statsRef.current.getBoundingClientRect();
+          const c = cv.getBoundingClientRect();
+          const top = r.top - c.top - 18;
+          let bottom = -Infinity;
+          world.sites.forEach((s, n) => {
+            if (s.box) {
+              const b = screenBox(s.box);
+              if (b.y < h) bottom = Math.max(bottom, b.y + b.h);
+            }
+            const el = labelEls[n];
+            const lr = el.getBoundingClientRect();
+            if (lr.height && lr.top - c.top < h) bottom = Math.max(bottom, lr.bottom - c.top);
+          });
+          const need = bottom === -Infinity ? -1 : ((bottom - top) * size) / Math.max(1, h);
+          phoneLift = Math.min(30, Math.max(0, phoneLift + need * 0.25));
+        } else if (tallLayout) phoneLift = Math.max(0, phoneLift * 0.9);
         if (agentRef.current) {
           const on = tallLayout ? 0 : Math.min(1, Math.max(0, (sNow - 1.6) / 0.25));
           {
