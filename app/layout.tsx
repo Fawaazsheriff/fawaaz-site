@@ -15,13 +15,13 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fawaazsheriff.netlify.app"),
+  metadataBase: new URL("https://fawaazsheriff.vercel.app"),
   title: "Fawaaz Sheriff",
   description: "Fawaaz Sheriff on the businesses and industries defining India's next decade: AI, semiconductors, space, defence and aerospace.",
   openGraph: {
     title: "Fawaaz Sheriff",
     description: "Investing in the businesses and industries defining the next decade.",
-    url: "https://fawaazsheriff.netlify.app",
+    url: "https://fawaazsheriff.vercel.app",
     siteName: "Fawaaz Sheriff",
     type: "website",
   },
