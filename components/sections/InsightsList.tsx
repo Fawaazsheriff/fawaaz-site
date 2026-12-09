@@ -29,7 +29,7 @@ function formatDate(raw?: string) {
 
 const Arrow = () => (
   <svg
-    className="relative top-[1px] mr-[18px] h-auto w-[46px] shrink-0 transition-transform duration-200 ease-in-out group-hover:translate-x-[4px]"
+    className="relative top-[1px] mr-[22px] lg:mr-[28px] h-auto w-[52px] lg:w-[68px] shrink-0 transition-transform duration-200 ease-in-out group-hover:translate-x-[4px]"
     width="48"
     height="13"
     viewBox="0 0 48 13"
@@ -86,7 +86,7 @@ export async function InsightsList() {
       </div>
 
       <div className="relative max-w-[1200px] mx-auto px-6 lg:px-12 pt-20 md:pt-28 pb-20 md:pb-28">
-        <h2 className="pb-6 text-[32px] md:text-[36px] font-normal tracking-[-0.02em] text-[#1C1D20]">Insights</h2>
+        <h2 className="pb-7 md:pb-9 text-[36px] md:text-[48px] leading-[1.1] font-normal tracking-[-0.02em] text-[#1C1D20]">Insights</h2>
 
         {items.length === 0 ? (
           <div className="border-t border-[#cfcfcf] py-14">
@@ -102,17 +102,17 @@ export async function InsightsList() {
             </a>
           </div>
         ) : (
-          <ul className="border-b border-[#cfcfcf]">
+          <ul className="border-b border-[#1C1D20]">
             {items.map((item) => {
               const byline = (item.authors || []).map((a) => a.name).filter(Boolean).join(", ") || sentenceCase(item.tag);
               return (
-                <li key={item._id || item.slug} className="border-t border-[#cfcfcf]">
+                <li key={item._id || item.slug} className="border-t border-[#1C1D20]">
                   <Link
                     href={`/insights/${item.slug}`}
-                    className="group block py-4 md:py-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3847FF]"
+                    className="group block py-5 md:py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3847FF]"
                   >
-                    <article className="md:grid md:grid-cols-12 md:gap-x-6 md:min-h-[170px]">
-                      <div className="md:col-span-4 lg:col-span-3 relative overflow-hidden aspect-video md:self-center bg-[#eceeef]">
+                    <article className="md:grid md:grid-cols-[minmax(0,28.5fr)_minmax(0,12.5fr)_minmax(0,59fr)]">
+                      <div className="md:col-start-1 relative overflow-hidden aspect-video md:self-start bg-[#eceeef]">
                         {item.imageUrl ? (
                           <img
                             src={item.imageUrl.replace(/([?&])w=\d+/, "$1w=640")}
@@ -128,22 +128,22 @@ export async function InsightsList() {
                         )}
                       </div>
 
-                      <div className="mt-5 md:mt-0 md:col-start-7 md:col-span-6 flex flex-col justify-between gap-6 py-1">
-                        <div className="flex flex-col gap-2">
+                      <div className="mt-5 md:mt-0 md:col-start-3 flex flex-col gap-6 lg:gap-[30px] md:pt-1">
+                        <div className="flex flex-col">
                           {item.publishDate && (
-                            <time className=" text-[14px] md:text-[15px] text-[#1C1D20]">{formatDate(item.publishDate)}</time>
+                            <time className="text-[15px] md:text-[18px] lg:text-[22px] tracking-[0.02em] text-[#1C1D20]">{formatDate(item.publishDate)}</time>
                           )}
-                          <h3 className="text-[20px] md:text-[23px] leading-[1.25] font-normal text-[#1C1D20] decoration-[1.5px] underline-offset-[4px] group-hover:underline">
+                          <h3 className="mt-2 lg:mt-3 text-[22px] md:text-[26px] lg:text-[32px] leading-[1.2] tracking-[-0.01em] font-normal text-[#1C1D20] decoration-[1.5px] underline-offset-[4px] group-hover:underline">
                             {item.title}
                           </h3>
                           {byline && (
-                            <p className="flex items-center gap-[10px] text-[13px] md:text-[14px] text-[#333]">
-                              <span aria-hidden="true" className="inline-block h-[6px] w-[6px] rounded-full bg-[#1C1D20]" />
+                            <p className="mt-3 lg:mt-[22px] flex items-center gap-3 lg:gap-4 text-[15px] md:text-[17px] lg:text-[20px] text-[#1C1D20]">
+                              <span aria-hidden="true" className="inline-block h-[8px] w-[8px] lg:h-[10px] lg:w-[10px] shrink-0 rounded-full bg-[#1C1D20]" />
                               {byline}
                             </p>
                           )}
                         </div>
-                        <span className="flex items-center text-[12px] md:text-[13px] text-[#1C1D20]">
+                        <span className="flex items-center text-[14px] md:text-[17px] lg:text-[20px] tracking-[0.02em] text-[#1C1D20]">
                           <Arrow />
                           Learn more
                         </span>
