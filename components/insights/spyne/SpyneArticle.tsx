@@ -70,6 +70,18 @@ export function SpyneArticle() {
               </p>
             </div>
 
+            {/* Cover */}
+            <figure className="mt-10 md:mt-12">
+              <img
+                src="/insights/spyne/poster.webp"
+                width={1920}
+                height={1080}
+                alt="GTM Uncovered #1, Spyne: the integration toll. A blueprint of Spyne's products dissolves into an Indian toll plaza with two booths, Toll #1 2024 and Toll #2 2026, and on to a lit American car dealership in 2036."
+                className="block h-auto w-full"
+                fetchPriority="high"
+              />
+            </figure>
+
             {/* Fact deck */}
             <dl className="mt-10 grid grid-cols-2 border-t border-[#1C1D20] sm:grid-cols-3 lg:grid-cols-6">
               {FACTS.map(([k, v]) => (
