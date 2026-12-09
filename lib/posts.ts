@@ -3,6 +3,8 @@
 
 export interface StaticPost {
   slug: string;
+  /** Series kicker shown above every title, e.g. "GTM Uncovered #1". */
+  series?: string;
   tag: string;
   readTime: string;
   publishDate: string;
@@ -16,12 +18,13 @@ export interface StaticPost {
 export const STATIC_POSTS: StaticPost[] = [
   {
     slug: "spyne-integration-toll",
+    series: "GTM Uncovered #1",
     tag: "GTM UNCOVERED",
     readTime: "7 min read",
     publishDate: "December 7, 2026",
-    title: "GTM Uncovered #1: Spyne and the Integration Toll",
+    title: "How a Gurugram startup won 1,200 American car dealers in 15 months, with 12 salespeople",
     subtitle:
-      "A husband-and-wife team from Gurugram went from photographing hotel rooms to selling AI to 1,200+ American car dealers. The hard part wasn't the AI.",
+      "Six to nine months of plumbing into dealer software came before the first big sale. I call it the integration toll.",
     excerpt:
       "How Spyne won US car dealers: six to nine months of integration work did more for its growth than any sales hire, and its AI agent is now paying that toll a second time.",
     imageUrl: "/insights/spyne/cover.webp",

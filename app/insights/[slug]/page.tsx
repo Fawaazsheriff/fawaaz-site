@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const p = staticPost(slug);
     if (!p) return {};
     return {
-        title: `${p.title} | Fawaaz Sheriff`,
+        title: `${p.title} | ${p.series ? p.series + " | " : ""}Fawaaz Sheriff`,
         description: p.excerpt,
-        openGraph: { title: p.title, description: p.excerpt, type: "article", images: [{ url: p.imageUrl, width: 1600, height: 900 }] },
-        twitter: { card: "summary_large_image", title: p.title, description: p.excerpt, images: [p.imageUrl] },
+        openGraph: { title: p.series ? `${p.series}: ${p.title}` : p.title, description: p.excerpt, type: "article", images: [{ url: p.imageUrl, width: 1600, height: 900 }] },
+        twitter: { card: "summary_large_image", title: p.series ? `${p.series}: ${p.title}` : p.title, description: p.excerpt, images: [p.imageUrl] },
     };
 }
 

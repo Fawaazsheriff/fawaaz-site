@@ -76,7 +76,7 @@ export default async function InsightsPage({
                                 <div className="flex flex-col justify-between flex-1 py-0 sm:py-1 sm:pl-6 border-t sm:border-t-0 border-[#1f2937]">
                                     <div>
                                         {/* Date */}
-                                        <p className="text-[12px] text-[#1f2937] mb-2">{item.publishDate}</p>
+                                        <p className="text-[12px] text-[#1f2937] mb-2">{item.publishDate}{item.series && <span className="ml-3 text-[#3847FF]">{item.series}</span>}</p>
 
                                         {/* Title */}
                                         <h3 className="text-[18px] md:text-[20px] font-normal leading-[1.35] text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors mb-3 tracking-[-0.01em]">

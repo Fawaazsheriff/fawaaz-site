@@ -10,6 +10,7 @@ const MAX_ITEMS = 6;
 type InsightItem = {
   _id?: string;
   slug: string;
+  series?: string;
   tag?: string;
   title: string;
   publishDate?: string;
@@ -130,8 +131,11 @@ export async function InsightsList() {
 
                       <div className="mt-5 md:mt-0 md:col-start-3 flex flex-col gap-6 lg:gap-[30px] md:pt-1">
                         <div className="flex flex-col">
-                          {item.publishDate && (
-                            <time className="text-[15px] md:text-[18px] lg:text-[22px] tracking-[0.02em] text-[#1C1D20]">{formatDate(item.publishDate)}</time>
+                          {(item.publishDate || item.series) && (
+                            <p className="flex flex-wrap items-baseline gap-x-3 text-[15px] md:text-[18px] lg:text-[22px] tracking-[0.02em] text-[#1C1D20]">
+                              {item.publishDate && <time>{formatDate(item.publishDate)}</time>}
+                              {item.series && <span className="text-[#3847FF]">{item.series}</span>}
+                            </p>
                           )}
                           <h3 className="mt-2 lg:mt-3 text-[22px] md:text-[26px] lg:text-[32px] leading-[1.2] tracking-[-0.01em] font-normal text-[#1C1D20] decoration-[1.5px] underline-offset-[4px] group-hover:underline">
                             {item.title}
