@@ -64,7 +64,7 @@ export default async function InsightsPage({
                                 className="group flex flex-col sm:flex-row gap-6 lg:gap-10 py-8 md:py-10"
                             >
                                 {/* Left: Image */}
-                                <div className="w-full sm:w-[240px] md:w-[260px] shrink-0 aspect-[4/3] overflow-hidden bg-gray-200">
+                                <div className="w-full sm:w-[280px] md:w-[320px] shrink-0 aspect-video sm:self-center overflow-hidden bg-gray-200">
                                     <img
                                         src={item.imageUrl}
                                         alt={item.title}

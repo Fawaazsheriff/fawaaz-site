@@ -112,7 +112,7 @@ export async function InsightsList() {
                     className="group block py-4 md:py-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3847FF]"
                   >
                     <article className="md:grid md:grid-cols-12 md:gap-x-6 md:min-h-[170px]">
-                      <div className="md:col-span-4 lg:col-span-3 relative overflow-hidden aspect-[5/3] bg-[#eceeef]">
+                      <div className="md:col-span-4 lg:col-span-3 relative overflow-hidden aspect-video md:self-center bg-[#eceeef]">
                         {item.imageUrl ? (
                           <img
                             src={item.imageUrl.replace(/([?&])w=\d+/, "$1w=640")}

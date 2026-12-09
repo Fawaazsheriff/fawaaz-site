@@ -56,22 +56,22 @@ export function SpyneArticle() {
             <Link href="/insights" className="group inline-flex items-center gap-2 text-[13px] text-[#5a5d63] transition-colors hover:text-[#1C1D20]">
               <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span> Insights
             </Link>
-            <div className="mt-10 max-w-[820px] md:mt-14">
+            <div className="mx-auto mt-10 max-w-[860px] text-center md:mt-14">
               <p className="text-[12px] uppercase tracking-[0.16em] text-[#3847FF]">GTM Uncovered · #1</p>
               <h1 className="mt-4 text-[36px] font-normal leading-[1.08] tracking-[-0.025em] text-[#1C1D20] md:text-[56px]">
                 Spyne and the Integration Toll
               </h1>
-              <p className="mt-5 max-w-[680px] text-[18px] leading-[1.55] text-[#3d3f45] md:text-[21px]">
+              <p className="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.55] text-[#3d3f45] md:text-[21px]">
                 A husband-and-wife team from Gurugram went from photographing hotel rooms to selling AI to 1,200+ American car dealers. The hard part wasn&rsquo;t the AI.
               </p>
-              <p className="mt-6 flex items-center gap-[10px] text-[13px] text-[#333] md:text-[14px]">
+              <p className="mt-6 flex items-center justify-center gap-[10px] text-[13px] text-[#333] md:text-[14px]">
                 <span aria-hidden="true" className="inline-block h-[6px] w-[6px] rounded-full bg-[#1C1D20]" />
                 Fawaaz Sheriff · 7 December 2026 · 7 min read
               </p>
             </div>
 
             {/* Cover */}
-            <figure className="mt-10 md:mt-12">
+            <figure className="mx-auto mt-10 w-full max-w-[1004px] md:mt-12">
               <img
                 src="/insights/spyne/poster.webp"
                 width={1920}
