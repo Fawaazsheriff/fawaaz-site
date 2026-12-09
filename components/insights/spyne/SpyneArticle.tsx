@@ -19,17 +19,28 @@ const FACTS: [string, string][] = [
 
 const TOC = [
   { id: "in-30-seconds", label: "In 30 seconds" },
-  { id: "the-problem", label: "The problem on every lot" },
-  { id: "two-products", label: "One car, two products" },
-  { id: "day-0", label: "Day 0: the wrong idea" },
-  { id: "the-old-way", label: "Beating the old way" },
-  { id: "the-toll", label: "The integration toll" },
-  { id: "vini", label: "Why Vini pays twice" },
-  { id: "lessons", label: "Five lessons" },
+  { id: "the-problem", num: "01", label: "The problem on every lot" },
+  { id: "two-products", num: "02", label: "One car, two products" },
+  { id: "day-0", num: "03", label: "Day 0: the wrong idea" },
+  { id: "the-old-way", num: "04", label: "Beating the old way" },
+  { id: "the-toll", num: "05", label: "The integration toll" },
+  { id: "vini", num: "06", label: "Why Vini pays twice" },
+  { id: "lessons", num: "07", label: "Five lessons" },
 ];
 
+const SECTIONS = TOC.filter((t) => t.num);
+/** Numbered section opener: hairline rule, "01 / 07" marker, then the heading. */
 function H2({ id, children }: { id: string; children: ReactNode }) {
-  return <h2 id={id} className="scroll-mt-28 mt-14 text-[24px] font-normal leading-[1.25] tracking-[-0.015em] text-[#1C1D20] md:mt-16 md:text-[30px]">{children}</h2>;
+  const n = SECTIONS.findIndex((t) => t.id === id) + 1;
+  return (
+    <div id={id} className="scroll-mt-28 mt-16 border-t border-[#1C1D20] pt-5 md:mt-20 md:pt-6">
+      <p className="flex items-baseline gap-2 text-[13px] tabular-nums tracking-[0.14em] md:text-[14px]">
+        <span className="font-medium text-[#3847FF]">{String(n).padStart(2, "0")}</span>
+        <span className="text-[#9aa0a8]">/ {String(SECTIONS.length).padStart(2, "0")}</span>
+      </p>
+      <h2 className="mt-3 text-[24px] font-normal leading-[1.25] tracking-[-0.015em] text-[#1C1D20] md:text-[30px]">{children}</h2>
+    </div>
+  );
 }
 function P({ children }: { children: ReactNode }) {
   return <p className="mt-5 text-[17px] leading-[1.75] text-[#2b2d31] md:text-[18px]">{children}</p>;

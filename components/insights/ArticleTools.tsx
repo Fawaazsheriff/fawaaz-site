@@ -55,7 +55,7 @@ export function ShareRow({ url, text }: { url: string; text: string }) {
 
 
 /** Substack-style section navigator: a rail beside the text on wide screens, a floating button on smaller ones. */
-export function ArticleToc({ items, articleId }: { items: { id: string; label: string }[]; articleId: string }) {
+export function ArticleToc({ items, articleId }: { items: { id: string; label: string; num?: string }[]; articleId: string }) {
   const [active, setActive] = useState(0);
   const [show, setShow] = useState(false);
   const [open, setOpen] = useState(false);
@@ -102,7 +102,10 @@ export function ArticleToc({ items, articleId }: { items: { id: string; label: s
               }`}
             >
               <span className={`h-[2px] shrink-0 transition-all ${on ? "w-6 bg-[#3847FF]" : "w-3 bg-[#cfd3da] group-hover:w-5 group-hover:bg-[#1C1D20]"}`} />
-              <span className="leading-[1.3]">{it.label}</span>
+              <span className="leading-[1.3]">
+                {it.num && <span className={`mr-2 tabular-nums ${on ? "text-[#3847FF]" : ""}`}>{it.num}</span>}
+                {it.label}
+              </span>
             </button>
           </li>
         );
@@ -135,7 +138,7 @@ export function ArticleToc({ items, articleId }: { items: { id: string; label: s
           aria-expanded={open}
           className="mx-auto flex items-center gap-3 rounded-full bg-[#1C1D20] px-5 py-3 text-[13px] text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)]"
         >
-          <span className="text-[#9fa8ff]">{active + 1}/{items.length}</span>
+          {items[active]?.num && <span className="tabular-nums text-[#9fa8ff]">{items[active].num}</span>}
           <span className="max-w-[52vw] truncate">{items[active]?.label}</span>
           <span aria-hidden="true">{open ? "×" : "≡"}</span>
         </button>
