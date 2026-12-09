@@ -6,7 +6,7 @@ import { Figure } from "../kit";
 import { VisualProduct } from "./VisualProduct";
 import { VisualTimeline } from "./VisualTimeline";
 import { VisualStack } from "./VisualStack";
-import { ReadingProgress, ShareRow } from "../ArticleTools";
+import { ReadingProgress, ShareRow, ArticleToc } from "../ArticleTools";
 
 const FACTS: [string, string][] = [
   ["Company", "Spyne"],
@@ -17,8 +17,19 @@ const FACTS: [string, string][] = [
   ["CEO", "Sanjay Varnwal"],
 ];
 
-function H2({ children }: { children: ReactNode }) {
-  return <h2 className="mt-14 text-[24px] font-normal leading-[1.25] tracking-[-0.015em] text-[#1C1D20] md:mt-16 md:text-[30px]">{children}</h2>;
+const TOC = [
+  { id: "in-30-seconds", label: "In 30 seconds" },
+  { id: "the-problem", label: "The problem on every lot" },
+  { id: "two-products", label: "One car, two products" },
+  { id: "day-0", label: "Day 0: the wrong idea" },
+  { id: "the-old-way", label: "Beating the old way" },
+  { id: "the-toll", label: "The integration toll" },
+  { id: "vini", label: "Why Vini pays twice" },
+  { id: "lessons", label: "Five lessons" },
+];
+
+function H2({ id, children }: { id: string; children: ReactNode }) {
+  return <h2 id={id} className="scroll-mt-28 mt-14 text-[24px] font-normal leading-[1.25] tracking-[-0.015em] text-[#1C1D20] md:mt-16 md:text-[30px]">{children}</h2>;
 }
 function P({ children }: { children: ReactNode }) {
   return <p className="mt-5 text-[17px] leading-[1.75] text-[#2b2d31] md:text-[18px]">{children}</p>;
@@ -50,7 +61,6 @@ const SOURCES: { t: string; u?: string }[] = [
   { t: "PR Newswire via Yahoo Finance, Oct 2026: Vini AI reaches 115 US dealers", u: "https://finance.yahoo.com/technology/ai/articles/vini-ai-reaches-115-us-140000227.html" },
   { t: "YourStory (2019 to 2023) and Inc42 (2020, 2022) on the founders, day 0, the photographer network and early rounds" },
   { t: "Spyne's Royal Family Motors case study, Photoroom (Sep 2026) and dealer forums on old-way costs" },
-  { t: "Tracxn, from Eventila Technologies' filings, on the Indian entity's revenue" },
 ];
 
 function Ref({ n }: { n: number | number[] }) {
@@ -74,6 +84,7 @@ export function SpyneArticle() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-white">
       <ReadingProgress />
+      <ArticleToc items={TOC} articleId="article-body" />
       <Navbar />
 
       <main className="w-full flex-1">
@@ -137,8 +148,8 @@ export function SpyneArticle() {
         </header>
 
         {/* Body */}
-        <article className="mx-auto w-full max-w-[720px] px-6 pb-20 pt-4 sm:px-10 md:pb-28">
-          <section aria-label="The 30-second version" className="mt-10 border-t-2 border-[#3847FF] bg-[#F5F6F7] px-6 py-6 md:px-8 md:py-7">
+        <article id="article-body" className="mx-auto w-full max-w-[720px] px-6 pb-20 pt-4 sm:px-10 md:pb-28">
+          <section id="in-30-seconds" aria-label="The 30-second version" className="scroll-mt-28 mt-10 border-t-2 border-[#3847FF] bg-[#F5F6F7] px-6 py-6 md:px-8 md:py-7">
             <p className="text-[12px] uppercase tracking-[0.14em] text-[#3847FF]">The 30-second version</p>
             <dl className="mt-4 space-y-4">
               {[
@@ -157,7 +168,7 @@ export function SpyneArticle() {
 
           <Quote by="Sanjay Varnwal, on the idea Spyne killed before it found cars">Our concept worked, but it wasn&rsquo;t scalable past $5 million.</Quote>
 
-          <H2>1–2 weeks and $80 a car: the problem on every lot</H2>
+          <H2 id="the-problem">1–2 weeks and $80 a car: the problem on every lot</H2>
           <P>
             A used car lands at Royal Family Motors, a two-store dealer in Ohio. Before Spyne, getting it photographed and online took one to two weeks and about $80.<Ref n={14} /> All that time the car cost roughly $40–85 a day to hold. And when a shopper finally called, there was a good chance nobody picked up: US dealers connected only 56% of sales calls in the first half of 2026.<Ref n={1} />
           </P>
@@ -165,7 +176,7 @@ export function SpyneArticle() {
             Spyne fixes both ends of that problem, and says it now serves 3,000+ dealerships. But the product is not why it won America. It won because, before it scaled sales, it plugged itself into the software where dealers&rsquo; data already sits. I call that <strong className="font-medium text-[#1C1D20]">the integration toll</strong>: in American vertical software, you pay it before you earn the right to sell.
           </P>
 
-          <H2>One car, two products</H2>
+          <H2 id="two-products">One car, two products</H2>
           <Figure n={1} title="One car, two products" sub="How Spyne turns a used car into a booked test drive" source="Sources: Spyne, Royal Family Motors case study, Car Wars via CDG News (industry call data)">
             <VisualProduct />
           </Figure>
@@ -173,7 +184,7 @@ export function SpyneArticle() {
             <strong className="font-medium text-[#1C1D20]">Studio AI</strong> lists the car: a phone shoot becomes studio photos, a 360° spin and a narrated video the same day, with no photographer and no booth. <strong className="font-medium text-[#1C1D20]">Vini AI</strong> answers the buyer: it picks up the 9 pm call, books the test drive and logs it in the CRM. The first got Spyne in the door. The second is what it is betting the company on.
           </P>
 
-          <H2>Day 0: $200K on the wrong idea</H2>
+          <H2 id="day-0">Day 0: $200K on the wrong idea</H2>
           <Figure n={2} title="From photographers to dealer AI: Spyne, 2018–2026" sub="Five turns, and what each one cost" source="Sources: YourStory, Inc42, GetLatka, StartupTalky, Vertex Ventures, PR Newswire">
             <VisualTimeline />
           </Figure>
@@ -188,7 +199,7 @@ export function SpyneArticle() {
             The public record doesn&rsquo;t fully reconcile here: in 2023 he said about 80% of the business was already automotive. Either way, focus is usually called a strategy. Here it was a bill, paid in revenue, before America had proved anything.
           </P>
 
-          <H2>$3–8 a car vs $80 and two weeks: beating the old way</H2>
+          <H2 id="the-old-way">$3–8 a car vs $80 and two weeks: beating the old way</H2>
           <div className="mt-7 overflow-x-auto">
             <table className="w-full min-w-[480px] border-collapse text-left text-[15px]">
               <thead>
@@ -223,7 +234,7 @@ export function SpyneArticle() {
           </P>
           <P>That got a foothold. It didn&rsquo;t get scale.</P>
 
-          <H2>6–9 months of plumbing, then 1,200 rooftops in 15 months</H2>
+          <H2 id="the-toll">6–9 months of plumbing, then 1,200 rooftops in 15 months</H2>
           <Figure n={3} title="The integration toll" sub="Integrate where the customer's data already sits" source="Sources: StartupTalky, PR Newswire, CBT News, Cox Automotive releases">
             <VisualStack />
           </Figure>
@@ -240,7 +251,7 @@ export function SpyneArticle() {
             The $16M Series A in February 2025, led by Vertex with Accel, Storm and Alteria, came after revenue grew about 5× in 15 months.<Ref n={[4, 5]} /> Accel&rsquo;s Pratik Agarwal called it &ldquo;a masterclass in execution.&rdquo; Spyne opened a Dallas office under Dave Purgason, ex-Cox Autotrader and TrueCar, to chase large groups and OEMs.<Ref n={6} /> CallSource now sells a product built on Vini.<Ref n={11} /> By June 2025 the US was about 85% of revenue.
           </P>
 
-          <H2>115 dealers: why Vini has to pay the toll twice</H2>
+          <H2 id="vini">115 dealers: why Vini has to pay the toll twice</H2>
           <P>
             Photos save the used-car manager money. Vini makes the GM money, a bigger budget and a harder sale. And it needs a second toll: an agent that can&rsquo;t see the service calendar or write to the CRM is voicemail with a nicer voice. That is why Spyne&rsquo;s 2026 integrations are all CRM and DMS: Tekion, VinSolutions, CDK and Dealertrack.<Ref n={[7, 8, 9, 10]} />
           </P>
@@ -251,18 +262,7 @@ export function SpyneArticle() {
             The landlord is also a rival. Cox owns the systems Spyne paid to enter, and now owns AI imaging (Fyusion) and AI agents (Fullpath). Veeva built on Salesforce and later had to engineer its way off. Spyne&rsquo;s hedge is to integrate with every DMS, not only Cox&rsquo;s, and to sell a bundle no one else has: the photo on the listing and the voice on the phone.
           </P>
 
-          <aside className="mt-12 border border-[#d7dadf] bg-[#F5F6F7] px-6 py-6 md:px-8">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-[#3847FF]">Where I could be wrong</p>
-            <ul className="mt-4 space-y-3 text-[16px] leading-[1.6] text-[#2b2d31]">
-              <li>The 115 may just be an early, deliberate rollout.</li>
-              <li>
-                Revenue: the Indian entity booked ~₹26.8 Cr (≈$3M) in FY25, up ~3×, with a ₹20 Cr loss (filings via Tracxn).<Ref n={15} /> That looks small for 3,000+ dealers; US billing may sit elsewhere (inferred).
-              </li>
-              <li>The order of events is pieced together from public dates.</li>
-            </ul>
-          </aside>
-
-          <H2>Five lessons for Indian founders</H2>
+          <H2 id="lessons">Five lessons for Indian founders</H2>
           <ol className="mt-6 space-y-5">
             {[
               ["Kill the idea, keep the pain.", ""],
@@ -283,39 +283,6 @@ export function SpyneArticle() {
           <p className="mt-14 border-t border-[#1C1D20] pt-8 text-[22px] leading-[1.4] tracking-[-0.01em] text-[#1C1D20] md:text-[26px]">
             Spyne paid the toll once to sell photos. It is paying it again to sell agents. The companies that win America will be the ones that budget for both.
           </p>
-
-          {/* Open questions: an invitation to the company */}
-          <section className="mt-14 border border-[#1C1D20] px-6 py-7 md:px-9 md:py-9">
-            <p className="text-[12px] uppercase tracking-[0.14em] text-[#3847FF]">Questions for the Spyne team</p>
-            <p className="mt-4 text-[17px] leading-[1.65] text-[#1C1D20]">
-              I built this from public sources. These are the five things I could not confirm, and the parts of the story I would most like to get right.
-            </p>
-            <ol className="mt-5 space-y-3 text-[16px] leading-[1.6] text-[#2b2d31]">
-              {[
-                "Which period does \u201cwe let go of over 70% of our revenue\u201d refer to, given that about 80% of the business was automotive in 2023?",
-                "How many US rooftops does Spyne serve today, against the 1,200+ shared in early 2025?",
-                "How many live integrations are there now: closer to 50 or to 70?",
-                "Does US billing sit outside the Indian entity?",
-                "Who were the first US dealers, and how did you win them?",
-              ].map((q, i) => (
-                <li key={i} className="flex gap-4">
-                  <span className="w-5 shrink-0 font-medium text-[#3847FF]">{i + 1}</span>
-                  <span>{q}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-[16px] leading-[1.6] text-[#2b2d31]">
-              Sanjay, Deepti, or anyone at Spyne: if I have something wrong, tell me and I will update this piece with your answer, credited to you.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="https://www.linkedin.com/in/fawaazsheriff/" {...ext} className="bg-[#1C1D20] px-6 py-3 text-[13px] text-white transition-colors hover:bg-[#3847FF]">
-                Message me on LinkedIn
-              </a>
-              <a href="https://x.com/fawaaz_sheriff" {...ext} className="border border-[#1C1D20] px-6 py-3 text-[13px] text-[#1C1D20] transition-colors hover:bg-[#1C1D20] hover:text-white">
-                Reply on X
-              </a>
-            </div>
-          </section>
 
           <div className="mt-10">
             <ShareRow url={URL} text="Spyne didn't win US car dealers with better AI. It paid the integration toll first. GTM Uncovered #1:" />
