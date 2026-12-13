@@ -104,10 +104,10 @@ export function SalpArticle() {
             <div className="mx-auto mt-10 max-w-[860px] text-center md:mt-14">
               <p className="text-[12px] uppercase tracking-[0.16em] text-[#3847FF]">America to India #1 · Situational Awareness LP</p>
               <h1 className="mt-4 text-[34px] font-normal leading-[1.1] tracking-[-0.025em] text-[#1C1D20] md:text-[52px]">
-                What a 167-page AI letter taught me about 2027, and the $1 robot
+                2027: The Last Normal Year
               </h1>
               <p className="mx-auto mt-5 max-w-[680px] text-[18px] leading-[1.55] text-[#3d3f45] md:text-[21px]">
-                What I learned reading the letter of a fund that turned $1 into $16.51, lost two-thirds in a month, and still says the market has AI backwards.
+                On a fund that went up 16x and down 67%, three years of AI in one, jet-engine labs, and the $1 robot coming for India’s factory floor.
               </p>
               <p className="mt-6 flex items-center justify-center gap-[10px] text-[13px] text-[#333] md:text-[14px]">
                 <span aria-hidden="true" className="inline-block h-[6px] w-[6px] rounded-full bg-[#1C1D20]" />
@@ -120,7 +120,7 @@ export function SalpArticle() {
                 src="/insights/a2i-01/poster.webp"
                 width={1920}
                 height={1080}
-                alt="America to India #1, the 167-page letter and the $1 robot. A blueprint of a letter, a chip, a robot arm and a factory floor dissolves into an Indian factory gate with two boards, Today $22/hr and At scale $1/hr, and a lit factory where robot arms work the line."
+                alt="America to India #1, 2027: The Last Normal Year. Mumbai at night: a clock tower whose dial reads 2027 at 11:59, a gold-crowned Anthropic tower overtaking an Apple $5T tower, a spot-compute board reading $1–2 to $5–10 to $100s per H100 hour, and robots walking the street beside a Robot $1/hr sign."
                 className="block h-auto w-full"
                 fetchPriority="high"
               />
@@ -327,7 +327,7 @@ export function SalpArticle() {
           <p className="mt-4 text-[16px] text-[#3d3f45]">Next Friday on America to India: a US AI winner and its Indian equivalents.</p>
 
           <div className="mt-10">
-            <ShareRow url={URL} text="America to India #1: What a 167-page AI letter taught me about 2027, and the $1 robot." />
+            <ShareRow url={URL} text="America to India #1: 2027: The Last Normal Year. What a 167-page AI letter taught me about Anthropic, robots and India." />
           </div>
 
           <section className="mt-12 flex flex-col gap-4 border-t border-[#1C1D20] pt-8 md:flex-row md:items-start md:gap-8">

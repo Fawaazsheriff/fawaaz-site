@@ -22,9 +22,9 @@ export const STATIC_POSTS: StaticPost[] = [
     tag: "AMERICA TO INDIA",
     readTime: "9 min read",
     publishDate: "December 13, 2026",
-    title: "What a 167-page AI letter taught me about 2027, and the $1 robot",
+    title: "2027: The Last Normal Year",
     subtitle:
-      "What I learned reading the letter of a fund that turned $1 into $16.51, lost two-thirds in a month, and still says the market has AI backwards.",
+      "On a fund that went up 16x and down 67%, three years of AI in one, jet-engine labs, and the $1 robot coming for India’s factory floor.",
     excerpt:
       "Eight lessons from Situational Awareness LP's fifth letter, from three years of AI progress in 2027 to a robot that works for $1 an hour, and what each one means for India.",
     imageUrl: "/insights/a2i-01/cover.webp",
