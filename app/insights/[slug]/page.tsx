@@ -9,6 +9,7 @@ import { sentenceCase } from "@/lib/format";
 import type { Metadata } from "next";
 import { staticPost } from "@/lib/posts";
 import { SpyneArticle } from "@/components/insights/spyne/SpyneArticle";
+import { SalpArticle } from "@/components/insights/a2i/SalpArticle";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
@@ -26,6 +27,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     const { slug } = await params;
 
     if (slug === "spyne-integration-toll") return <SpyneArticle />;
+    if (slug === "the-one-dollar-robot") return <SalpArticle />;
 
     let insightData: unknown = null;
     try {

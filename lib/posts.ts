@@ -17,6 +17,20 @@ export interface StaticPost {
 
 export const STATIC_POSTS: StaticPost[] = [
   {
+    slug: "the-one-dollar-robot",
+    series: "America to India #1",
+    tag: "AMERICA TO INDIA",
+    readTime: "9 min read",
+    publishDate: "December 13, 2026",
+    title: "What a 167-page AI letter taught me about 2027, and the $1 robot",
+    subtitle:
+      "What I learned reading the letter of a fund that turned $1 into $16.51, lost two-thirds in a month, and still says the market has AI backwards.",
+    excerpt:
+      "Eight lessons from Situational Awareness LP's fifth letter, from three years of AI progress in 2027 to a robot that works for $1 an hour, and what each one means for India.",
+    imageUrl: "/insights/a2i-01/cover.webp",
+    authors: [{ name: "Fawaaz Sheriff", role: "America to India", avatar: "" }],
+  },
+  {
     slug: "spyne-integration-toll",
     series: "GTM Uncovered #1",
     tag: "GTM UNCOVERED",
